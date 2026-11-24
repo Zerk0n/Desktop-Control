@@ -5,11 +5,13 @@
 Use the tagged Windows x64 distribution with a Codex build that supports plugin marketplaces. Close owning Codex sessions normally from an external terminal:
 
 ```powershell
-codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.1
+codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.2
 codex plugin add codex-desktop-control@desktop-control-local
 ```
 
 Reopen Codex and check the plugin, skill, tool exposure, selected package and responding runtime. Registration alone is not runtime identity. The `desktop-control` skill describes exact target and approval checks.
+
+To check the tagged package independently, run `pwsh -NoProfile -File .\scripts\test-desktop-control-health.ps1 -PluginRoot .\plugins\codex-desktop-control` from the complete checkout. It validates inventory, host-style MCP discovery, initialization, the 31-tool catalog and a harmless state call. It does not establish that a particular Codex chat loaded the tools; confirm that separately in a new chat.
 
 Enablement is user-scoped across projects where Codex supports it; trusted project overrides can narrow or disable it. If settings are needed, review and merge only the necessary fields from the [bundled first-install fragment](../plugins/codex-desktop-control/config/user-plugin.toml). Never replace your `config.toml` with that fragment. Host approvals and local application policy remain independent.
 
@@ -26,7 +28,7 @@ A marketplace name cannot be added from a second source. To repoint an existing 
 
 ```powershell
 codex plugin marketplace remove desktop-control-local
-codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.1
+codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.2
 codex plugin add codex-desktop-control@desktop-control-local
 ```
 
@@ -57,10 +59,10 @@ Run externally, then quit owning Codex sessions normally. The updater guards own
 
 The tested Codex 0.166.0-alpha.6 hit a 30-second clone deadline refreshing this payload, including a serialized retry. Initial Git marketplace registration and plugin installation from its verified snapshot succeeded. Never bypass the deadline or treat a failed refresh as a new runtime.
 
-Use an independently acquired, complete versioned local checkout as the fallback. Keep it at a stable path, preserve a validated previous version, inspect its inventory, and register that local marketplace using the same normal-exit procedure. For example, after independently verifying a checkout at `C:\Tools\Desktop-Control-0.14.0`:
+Use an independently acquired, complete versioned local checkout as the fallback. Keep it at a stable path, preserve a validated previous version, inspect its inventory, and register that local marketplace using the same normal-exit procedure. For example, after independently verifying a checkout at `C:\Tools\Desktop-Control-0.14.2`:
 
 ```powershell
-codex plugin marketplace add C:\Tools\Desktop-Control-0.14.0
+codex plugin marketplace add C:\Tools\Desktop-Control-0.14.2
 codex plugin add codex-desktop-control@desktop-control-local
 ```
 

@@ -1,6 +1,12 @@
 # Verification and package integrity
 
-Current release: **v0.14.1 · MCP 1.35.0 · 31 tools**.
+Current release: **v0.14.2 · MCP 1.35.0 · 31 tools**.
+
+## 0.14.2 maintenance evidence
+
+The development source checkpoint `437e642c646700146af03067dc096b95f24002c6` produced the tagged Windows x64 payload. Its inventory SHA-256 is `DFF712B64D11656628B002846D7854A9F61466A0A9168485A052A754B72260B9`; managed DLL SHA-256 is `D4C3927A1107B7FA56E24966A85AC1D8A16622AC9EE270DBF9AAEE154F16C8FD`. The complete inventory, source-input parity, plugin/MCP manifests, bundled skill, 31-tool catalog and harmless state call passed package validation. The portable diagnostic requires unsupported `server/discover` to return `-32601` before legacy initialize; the retained 0.14.1 package fails that check and 0.14.2 passes it. Focused protocol regression passed. One broader Windows fixture run did not establish its separate foreground fixture; it was not counted as a protocol failure or a complete Windows pass.
+
+On the tested Windows host, a normal Codex chat exposed all 31 tools and invoked installed `desktop.get_state`; observed Codex-owned processes loaded the validated 0.14.2 DLL. The user's second computer was unavailable. No cross-machine or universal Windows compatibility is claimed. The currently working local installation was not replaced for this public release.
 
 ## What was actually verified
 
@@ -14,7 +20,7 @@ Current release: **v0.14.1 · MCP 1.35.0 · 31 tools**.
 
 These results establish scoped evidence. They do not prove that every application, Windows version, DPI configuration, dynamic provider or outcome is supported. A later observation also does not rewrite an uncertain action's historical receipt.
 
-## Immutable release identity
+## Historical v0.14.0 release identity
 
 - Public release commit: `cd29f970715b9ef292000551f63258c9ef40f4cd`
 - Annotated tag: [`v0.14.0`](https://github.com/Zerk0n/Desktop-Control/tree/v0.14.0)

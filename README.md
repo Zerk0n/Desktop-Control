@@ -10,7 +10,7 @@
 
 A local, headless MCP plugin for inspecting rendered interfaces, following UI instructions, and checking what actually changed. Codex interprets the images; Desktop Control supplies authorized observations, exact targets, and execution receipts.
 
-[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [Safety](#authorization-is-part-of-the-workflow) · [Updates](docs/INSTALLATION.md#updates-and-rollback) · [Release v0.14.1](https://github.com/Zerk0n/Desktop-Control/releases/tag/v0.14.1)
+[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [Safety](#authorization-is-part-of-the-workflow) · [Updates](docs/INSTALLATION.md#updates-and-rollback) · [Release v0.14.2](https://github.com/Zerk0n/Desktop-Control/releases/tag/v0.14.2)
 
 **Windows x64 · Codex · MCP 1.35.0 · 31 tools**
 
@@ -19,7 +19,7 @@ A local, headless MCP plugin for inspecting rendered interfaces, following UI in
 Requires Windows x64 and a Codex build with plugin/marketplace support. From an external terminal, close owning Codex sessions normally, then run:
 
 ```powershell
-codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.1
+codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.2
 codex plugin add codex-desktop-control@desktop-control-local
 ```
 
@@ -42,6 +42,8 @@ Or, on a disposable UI fixture:
 3. **Verify** with a separate observation or postcondition. A successful Run ending in `observe` delivers its final image.
 
 A dispatch receipt is not proof of the intended effect. Uncertain actions are never automatically replayed.
+
+Version 0.14.2 fixes Codex MCP discovery: unsupported `server/discover` now returns JSON-RPC method-not-found (`-32601`) instead of an empty successful response. The existing MCP 1.35.0 / 31-tool interface and authorization rules are unchanged.
 
 ## What you can do
 
@@ -72,6 +74,7 @@ Git-marketplace refresh hit Codex's 30-second clone deadline for this payload on
 ## Documentation
 
 - [Installation, updates, and rollback](docs/INSTALLATION.md)
+- [Portable installation and MCP health check](scripts/test-desktop-control-health.ps1)
 - [31-tool MCP contract](plugins/codex-desktop-control/contracts/mcp-tools.v1.json)
 - [Consumer skill and workflows](plugins/codex-desktop-control/skills/desktop-control/SKILL.md)
 - [Verification scope and package integrity](docs/VERIFICATION.md)
