@@ -7,7 +7,7 @@ metadata:
 
 # Desktop Control
 
-Current development source: **0.14.2 / MCP 1.35.0 / 31 tools**. Release line 0.14.2. Verify the actually loaded package in each Codex session. Revalidate loaded-runtime provenance before GUI claims. Older versioned evidence below is historical, not current deployment status.
+Current development source: **0.14.3 / MCP 1.35.1 / 31 tools**. Local candidate. See docs/AVAILABILITY.md for per-client evidence. Verify loaded runtime identity before GUI claims.
 
 ## Reliable visual workflow (0.14.0)
 

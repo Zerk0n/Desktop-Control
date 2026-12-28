@@ -1,5 +1,5 @@
 {
-  "contractVersion": "1.35.0",
+  "contractVersion": "1.35.1",
   "serverName": "desktop-control",
   "toolPrefix": "desktop.",
   "coordinateSpace": "physical-virtual-desktop-pixels",
@@ -20,6 +20,7 @@
       "name": "desktop.configure_approvals",
       "classification": "policy-write",
       "inputSchema": {
+        "type": "object",
         "oneOf": [
           {
             "type": "object",
@@ -1112,6 +1113,7 @@
       "name": "desktop.activate_ui",
       "classification": "write",
       "inputSchema": {
+        "type": "object",
         "oneOf": [
           {
             "type": "object",

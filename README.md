@@ -6,20 +6,22 @@
 
 # Desktop Control
 
-**Give Codex a trustworthy view of your Windows application—and a guarded way to act on it.**
+**Give Codex and Claude Code a trustworthy view of your Windows application—and a guarded way to act on it.**
 
-A local, headless MCP plugin for inspecting rendered interfaces, following UI instructions, and checking what actually changed. Codex interprets the images; Desktop Control supplies authorized observations, exact targets, and execution receipts.
+A local, headless MCP plugin for inspecting rendered interfaces, following UI instructions, and checking what actually changed. The agent interprets the images; Desktop Control supplies authorized observations, exact targets, and execution receipts.
 
-[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [Safety](#authorization-is-part-of-the-workflow) · [Updates](docs/INSTALLATION.md#updates-and-rollback) · [Release v0.14.2](https://github.com/Zerk0n/Desktop-Control/releases/tag/v0.14.2)
+[Quick start](#quick-start) · [What you can do](#what-you-can-do) · [Safety](#authorization-is-part-of-the-workflow) · [Updates](docs/INSTALLATION.md#updates-and-rollback) · [Release v0.14.3](https://github.com/Zerk0n/Desktop-Control/releases/tag/v0.14.3)
 
-**Windows x64 · Codex · MCP 1.35.0 · 31 tools**
+**Windows x64 · Codex · Claude Code · Orca · MCP 1.35.1 · 31 tools**
 
 ## Quick start
 
-Requires Windows x64 and a Codex build with plugin/marketplace support. From an external terminal, close owning Codex sessions normally, then run:
+For **Claude Code** or **Orca**, follow the [Windows setup guide](docs/INSTALLATION.md).
+
+For **Codex**, use Windows x64 and a build with marketplace support. From an external terminal, close owning Codex sessions normally, then run:
 
 ```powershell
-codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.2
+codex plugin marketplace add https://github.com/Zerk0n/Desktop-Control.git --ref v0.14.3
 codex plugin add codex-desktop-control@desktop-control-local
 ```
 
@@ -43,7 +45,7 @@ Or, on a disposable UI fixture:
 
 A dispatch receipt is not proof of the intended effect. Uncertain actions are never automatically replayed.
 
-Version 0.14.2 fixes Codex MCP discovery: unsupported `server/discover` now returns JSON-RPC method-not-found (`-32601`) instead of an empty successful response. The existing MCP 1.35.0 / 31-tool interface and authorization rules are unchanged.
+Version 0.14.3 restores both missing tools in Claude Code by declaring object inputs explicitly. The same 31 tools serve both providers. The portable diagnostic can now compare client discovery with the packaged catalog.
 
 ## What you can do
 
@@ -59,13 +61,13 @@ Version 0.14.2 fixes Codex MCP discovery: unsupported `server/discover` now retu
 
 Read/View, Write/Edit, System/Global Input, and Desktop/All Screens are separate permissions. New policy defaults to **ASK**; applicable DENY remains effective. A read, target reference, or earlier approval grants no authority for a later action.
 
-Exact window/session identity, fresh-frame checks, human priority, private control, and Emergency Stop remain enforced. Application ALLOW does not grant shell authority. The MCP runtime is local-only, with no outbound runtime dependency; your Codex consumer's data handling is separate.
+Exact window/session identity, fresh-frame checks, human priority, private control, and Emergency Stop remain enforced. Application ALLOW does not grant shell authority. The MCP runtime is local-only, with no outbound runtime dependency; your client's data handling is separate.
 
 [Permission guide](plugins/codex-desktop-control/skills/desktop-control/references/permissions.md) · [Security and reporting](SECURITY.md)
 
 ## Know the limits
 
-The exact 0.14.0 package passed scoped installed-Codex **WPF and WinForms** image delivery, action/postcondition, dense observation, stale-reference, and private-control checks. Separate installed-binary checks covered Stop and explicit DENY. This is scoped evidence, not universal Windows compatibility.
+Native Windows sessions were verified on one interactive desktop. See [the tested versions and limits](docs/VERIFICATION.md) before relying on other environments.
 
 Browser/API same-target integration and some Windows shell surfaces remain unavailable. Virtualized content and separate popups require explicit discovery. PiP, Child Sessions, and COM bootstrap are retired. OUT-130 remains open.
 

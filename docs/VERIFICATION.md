@@ -1,14 +1,27 @@
 # Verification and package integrity
 
-Current release: **v0.14.2 · MCP 1.35.0 · 31 tools**.
+Current release **v0.14.3 · MCP 1.35.1 · 31 tools**.
 
-## 0.14.2 maintenance evidence
+## Windows x64 compatibility
+
+On one interactive Windows host, standalone Codex 0.180.0 and Claude Code 2.1.358 and their Orca 1.4.324 sessions completed real state calls. Claude used 0.14.3 for TestApp inspection and verified semantic interaction on both paths. Standalone Codex also verified the candidate interaction. Orca Codex completed the interaction on 0.14.2 and verified loaded identity and state after upgrade. Concurrent read-only waits and rejection of foreign references passed in mixed-version Orca sessions.
+
+No claim covers simultaneous global input, crash recovery during writes, WSL, unattended, locked, signed-out or remote desktops. See [verification details](https://github.com/Zerk0n/Desktop-Control/blob/v0.14.3/docs/VERIFICATION.md).
+
+### SHA-256
+
+- Plugin inventory (417 files) `bffdc29abceae36bbd75df0787239ccba5637d49e6d51dbea48580c9b3355aa1`
+- Managed server DLL `6cb558d1c5587fd21e65fdf008f711865bf1df72349793f7839cab8ed2008660`
+
+Development checkpoint `7709ec4389ca6219f87b1cf9791ea7cafb8563d7` produced this payload. All 84 source inputs matched. The release reuses 756 passing unit tests and 112 passing integration tests plus the separately passed human-confirmed privacy test. Claude rejected an explicitly denied mutation and returned generic text for a stale window. Codex interrupted a wait and recovered with no held input. The public Git installation was not repeated for this release.
+
+## Historical 0.14.2 maintenance evidence
 
 The development source checkpoint `437e642c646700146af03067dc096b95f24002c6` produced the tagged Windows x64 payload. Its inventory SHA-256 is `DFF712B64D11656628B002846D7854A9F61466A0A9168485A052A754B72260B9`; managed DLL SHA-256 is `D4C3927A1107B7FA56E24966A85AC1D8A16622AC9EE270DBF9AAEE154F16C8FD`. The complete inventory, source-input parity, plugin/MCP manifests, bundled skill, 31-tool catalog and harmless state call passed package validation. The portable diagnostic requires unsupported `server/discover` to return `-32601` before legacy initialize; the retained 0.14.1 package fails that check and 0.14.2 passes it. Focused protocol regression passed. One broader Windows fixture run did not establish its separate foreground fixture; it was not counted as a protocol failure or a complete Windows pass.
 
 On the tested Windows host, a normal Codex chat exposed all 31 tools and invoked installed `desktop.get_state`; observed Codex-owned processes loaded the validated 0.14.2 DLL. The user's second computer was unavailable. No cross-machine or universal Windows compatibility is claimed. The currently working local installation was not replaced for this public release.
 
-## What was actually verified
+## Historical 0.14.0 verification
 
 | Evidence layer | Result and scope |
 | --- | --- |

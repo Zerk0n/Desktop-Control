@@ -1,11 +1,20 @@
 param(
     [Parameter(Mandatory)][string]$PluginRoot,
-    [ValidateRange(1,60)][int]$TimeoutSeconds=10
+    [ValidateRange(1,60)][int]$TimeoutSeconds=10,
+    [ValidateRange(1,2147483647)][int]$ServerProcessId,
+    [string[]]$ClientTools,
+    [ValidateSet('not_checked','present','missing')][string]$Registration='not_checked',
+    [ValidateSet('not_checked','orca_launch','authorization','ownership','desktop_session')][string]$ClientFailure='not_checked'
 )
 $ErrorActionPreference='Stop'
 # Standalone portable diagnostic: never changes registration, policy or host settings.
 $report=[ordered]@{ package='not_checked'; startup='not_checked'; discovery='not_checked'; initialization='not_checked'; catalog='not_checked'; invocation='not_checked'; version=$null; tools=0; codexSessionVisibility='not_observable_from_shell'; registration='not_checked'; failure=$null }
 $process=$null
+$report.registration=$Registration
+$report.reportedClientFailure=$ClientFailure
+$report.clientExposure='not_checked'
+$report.liveExecutable='not_checked'
+$report.windowsSession='not_checked'
 try {
     $plugin=(Resolve-Path -LiteralPath $PluginRoot).Path
     $manifest=Get-Content -LiteralPath (Join-Path $plugin 'plugin.json') -Raw | ConvertFrom-Json
@@ -53,6 +62,22 @@ try {
     $state=Exchange @{jsonrpc='2.0';id=3;method='tools/call';params=@{name='desktop.get_state';arguments=@{}}}
     if (!$state.structuredContent.ok) { throw 'STATE_CALL_REFUSED' }
     $report.invocation='verified'
+    if ($PSBoundParameters.ContainsKey('ClientTools')) {
+        $names=@($ClientTools -creplace '^mcp__desktop[-_]control__','' -creplace '^desktop_','desktop.')
+        $report.clientExposure=if (Compare-Object @($contract.tools.name) $names -CaseSensitive) {'mismatch'} else {'verified'}
+    }
+    if ($ServerProcessId) {
+        $live=Get-Process -Id $ServerProcessId -ErrorAction SilentlyContinue
+        $report.liveExecutable=if (!$live -or !$live.Path) {'unavailable'} elseif ($live.Path -eq $start.FileName) {'matched'} else {'mismatch'}
+        if ($live) {
+            $report.windowsSession=if ($live.SessionId -eq 0 -or $live.SessionId -ne [Diagnostics.Process]::GetCurrentProcess().SessionId) {'mismatch'} else {'same_as_probe'}
+        }
+    }
+    if ($Registration -eq 'missing') { throw 'CLIENT_REGISTRATION_MISSING' }
+    if ($report.liveExecutable -in 'unavailable','mismatch') { throw 'CLIENT_RUNTIME_MISMATCH' }
+    if ($report.windowsSession -eq 'mismatch') { throw 'WINDOWS_SESSION_MISMATCH' }
+    if ($report.clientExposure -eq 'mismatch') { throw 'CLIENT_EXPOSURE_MISMATCH' }
+    if ($ClientFailure -ne 'not_checked') { throw ('CLIENT_'+$ClientFailure.ToUpperInvariant()) }
 } catch {
     # Never publish exception text, stderr, configuration or desktop content.
     $report.failure=if ($_.Exception.Message -match '^[A-Z_]+$') {$_.Exception.Message} else {'DIAGNOSTIC_STAGE_FAILED'}
